@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { algonyx, roles } from "../content";
+import { roles, work } from "../content";
 import { Harness } from "./Harness";
 import { Heading } from "./Heading";
 
@@ -7,18 +7,18 @@ export function Experience() {
   return (
     <section className="experience band" id="experience">
       <Heading>Where I've worked</Heading>
-      <article className="algonyx">
+      <article className="current">
         <header className="role">
           <h3>Software Engineer</h3>
           <p>SOFTEKO, Dhaka, full-time</p>
           <p>Dec 2023 – present</p>
         </header>
         <p className="big">
-          Core engineer on Algonyx, a platform for professionals, agencies and clients. One API, two apps and their shared packages live in a single monorepo.
+          Core engineer on private product work, across the full stack: system design, APIs, web apps and the AI harness behind them.
         </p>
         <Harness />
         <ul className="duties">
-          {algonyx.map((d, i) => (
+          {work.map((d, i) => (
             <motion.li key={d.title} initial={{ y: 36 }} whileInView={{ y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: (i % 3) * 0.07, ease: [0.2, 0.8, 0.2, 1] }}>
               <h4>{d.title}</h4>
               <p>{d.body}</p>

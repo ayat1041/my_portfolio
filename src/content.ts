@@ -20,8 +20,8 @@ export const about =
 
 export const figures = [
   { value: "3+", label: "years building production TypeScript systems" },
-  { value: "1,000+", label: "commits in Algonyx, the platform I help build as a core engineer" },
   { value: "18,000+", label: "AI tools you can browse on Aiaxio, whose frontend I led" },
+  { value: "3", label: "public products you can open today: two websites and a mobile app" },
 ];
 
 export type Step = { title: string; body: string; file: string; code: string };
@@ -101,7 +101,7 @@ export const harness = {
       kind: "instructions",
       title: "Instructions",
       purpose: "What is always true.",
-      use: "One file covers the monorepo and each app has its own, so an agent only carries the rules for the code it's touching.",
+      use: "Shared rules sit at the top and specific ones sit beside the code they cover, so an agent only carries what it needs.",
     },
     {
       kind: "skills",
@@ -125,25 +125,25 @@ export const harness = {
       kind: "hooks",
       title: "Hooks",
       purpose: "Rules that can't rely on memory.",
-      use: "Before an agent searches the code, a hook points it to a knowledge graph of the codebase. Another warns when that graph is out of date.",
+      use: "They point an agent to the right source before it goes searching, and warn when that source is out of date.",
     },
     {
       kind: "checks",
       title: "CI checks",
       purpose: "The final say.",
-      use: "Scripts check code structure, package boundaries, and that acceptance criteria have tests. People and agents face the same ones.",
+      use: "Scripts check that the structure holds and that requirements have tests. People and agents face the same ones.",
     },
   ],
 } as const;
 
-export const algonyx = [
+export const work = [
   {
     title: "Spec-driven development",
     body: "Features move from numbered acceptance criteria to technical design, Jira issues and implementation guides. Every test names the criterion it proves.",
   },
   {
     title: "Monorepo architecture",
-    body: "An Express 5 API, two Next.js 15 apps and shared packages in one pnpm monorepo. I led a refactor across 40+ of its API features.",
+    body: "APIs, web apps and shared packages living together with clear boundaries. I also lead large refactors across them.",
   },
   {
     title: "Project structure",
@@ -155,11 +155,11 @@ export const algonyx = [
   },
   {
     title: "Integrations",
-    body: "Resend email webhooks, Cloudflare R2 storage, a Google Drive connector, and Q&A over documents. Rate limits where they're needed.",
+    body: "Email webhooks, file storage and third-party connectors, with rate limits where they're needed.",
   },
   {
     title: "Shipping it properly",
-    body: "PostgreSQL with Drizzle, Swagger docs, integration and Playwright tests, and Next.js screens that meet WCAG 2.2 AA.",
+    body: "API docs, integration and end-to-end tests, and accessible screens built to WCAG 2.2 AA.",
   },
 ];
 

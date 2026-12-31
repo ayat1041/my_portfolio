@@ -1,52 +1,17 @@
 import { motion } from "motion/react";
 import { harness } from "../content";
 
-type Kind = (typeof harness.parts)[number]["kind"];
+type Kind = (typeof harness.layers)[number]["kind"];
 
-const nodes = [[20, 62], [68, 20], [84, 92], [138, 54], [186, 16], [204, 88], [258, 46], [300, 84]] as const;
-const edges = [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4], [3, 5], [4, 6], [5, 6], [6, 7], [1, 4], [5, 7]] as const;
-
-const pop = (i: number, step: number) => ({
-  variants: { off: { scale: 0 }, on: { scale: 1 } },
-  transition: { delay: i * step, type: "spring", stiffness: 380, damping: 20 } as const,
-});
-const drawn = (delay: number) => ({
-  variants: { off: { pathLength: 0 }, on: { pathLength: 1 } },
-  transition: { delay, duration: 0.7 },
-});
-
-/** Each picture shows its real quantity: 7 agents, 35 commands. */
-function Picture({ kind, count }: { kind: Kind; count: number }) {
-  const items = Array.from({ length: count }, (_, i) => i);
-  return (
-    <svg viewBox="0 0 320 110" aria-hidden="true" className={kind}>
-      {kind === "agents" && items.map((i) => (
-        <motion.circle key={i} cx={22 + i * 46} cy="55" r="18" style={{ animationDelay: `${i * 0.35}s` }} {...pop(i, 0.08)} />
-      ))}
-      {kind === "commands" && items.map((i) => (
-        <motion.rect key={i} x={4 + (i % 12) * 26.5} y={10 + Math.floor(i / 12) * 32} width="19" height="24" rx="5" style={{ animationDelay: `${i * 0.09}s` }} {...pop(i, 0.02)} />
-      ))}
-      {kind === "hooks" && (
-        <>
-          <motion.path d="M4 24 H316" {...drawn(0)} />
-          {items.map((i) => (
-            <motion.path key={i} d={`M${34 + i * 62} 24 V66 a13 13 0 0 0 26 0 v-8`} style={{ animationDelay: `${i * 0.35}s` }} {...drawn(0.3 + i * 0.1)} />
-          ))}
-        </>
-      )}
-      {kind === "graph" && (
-        <>
-          {edges.map(([a, b], i) => (
-            <motion.path key={i} d={`M${nodes[a][0]} ${nodes[a][1]} L${nodes[b][0]} ${nodes[b][1]}`} {...drawn(i * 0.06)} />
-          ))}
-          {nodes.map(([x, y], i) => (
-            <motion.circle key={i} cx={x} cy={y} r="9" style={{ animationDelay: `${i * 0.3}s` }} {...pop(i, 0.09)} />
-          ))}
-        </>
-      )}
-    </svg>
-  );
-}
+/** One small line drawing per layer; each draws itself as its row arrives. */
+const drawings: Record<Kind, string[]> = {
+  instructions: ["M14 6 H42 L52 16 V58 H14 Z", "M23 26 H43", "M23 36 H43", "M23 46 H35"],
+  skills: ["M32 16 C26 10 16 9 7 11 V52 C16 50 26 51 32 57", "M32 16 C38 10 48 9 57 11 V52 C48 50 38 51 32 57", "M32 16 V57"],
+  commands: ["M10 14 L28 32 L10 50", "M34 50 H56"],
+  agents: ["M32 8 a9 9 0 1 1 0 18 a9 9 0 1 1 0 -18", "M13 40 a8 8 0 1 1 0 16 a8 8 0 1 1 0 -16", "M51 40 a8 8 0 1 1 0 16 a8 8 0 1 1 0 -16", "M27 25 L17 41", "M37 25 L47 41"],
+  hooks: ["M10 8 H54", "M36 8 V42 a11 11 0 0 1 -22 0 V36"],
+  checks: ["M32 6 L55 14 V32 C55 46 44 54 32 59 C20 54 9 46 9 32 V14 Z", "M21 32 L29 40 L43 24"],
+};
 
 export function Harness() {
   return (
@@ -54,11 +19,23 @@ export function Harness() {
       <h4>{harness.title}</h4>
       <p className="big">{harness.body}</p>
       <ul>
-        {harness.parts.map((p) => (
-          <motion.li key={p.kind} initial="off" whileInView="on" viewport={{ once: true, amount: 0.4 }}>
-            <Picture kind={p.kind} count={p.count} />
-            <h5>{p.title}</h5>
-            <p>{p.body}</p>
+        {harness.layers.map((layer) => (
+          <motion.li key={layer.kind} initial="off" whileInView="on" viewport={{ once: true, amount: 0.5 }}>
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              {drawings[layer.kind].map((d, i) => (
+                <motion.path
+                  key={d}
+                  d={d}
+                  variants={{ off: { pathLength: 0, opacity: 0 }, on: { pathLength: 1, opacity: 1 } }}
+                  transition={{ pathLength: { delay: i * 0.18, duration: 0.7 }, opacity: { delay: i * 0.18, duration: 0.01 } }}
+                />
+              ))}
+            </svg>
+            <div>
+              <h5>{layer.title}</h5>
+              <p className="purpose">{layer.purpose}</p>
+            </div>
+            <p>{layer.use}</p>
           </motion.li>
         ))}
       </ul>

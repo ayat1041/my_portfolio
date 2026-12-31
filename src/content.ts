@@ -20,7 +20,7 @@ export const about =
 
 export const figures = [
   { value: "3+", label: "years building production TypeScript systems" },
-  { value: "35+", label: "commands and skills in the Claude Code harness I work through" },
+  { value: "1,000+", label: "commits in Algonyx, the platform I help build as a core engineer" },
   { value: "18,000+", label: "AI tools you can browse on Aiaxio, whose frontend I led" },
 ];
 
@@ -95,12 +95,44 @@ saved-search.service.ts
 
 export const harness = {
   title: "The harness",
-  body: "I work through Claude Code, and I treat the agents' environment as a system to engineer, with rules and instructions kept in step with the code.",
-  parts: [
-    { kind: "agents", count: 7, title: "7 specialist sub-agents", body: "Each one has a narrow job." },
-    { kind: "commands", count: 35, title: "35+ commands and skills", body: "Repeatable work, written down once." },
-    { kind: "hooks", count: 5, title: "Hooks", body: "Rules that run on their own." },
-    { kind: "graph", count: 0, title: "Code knowledge graph", body: "Agents look things up before they write." },
+  body: "An agent forgets a rule buried in a prompt. So I put each rule in the layer that suits it, and let the layers check each other.",
+  layers: [
+    {
+      kind: "instructions",
+      title: "Instructions",
+      purpose: "What is always true.",
+      use: "One file covers the monorepo and each app has its own, so an agent only carries the rules for the code it's touching.",
+    },
+    {
+      kind: "skills",
+      title: "Skills",
+      purpose: "Knowledge that's only needed sometimes.",
+      use: "Stack facts and known hazards, like keeping a cache in step with the database, load when a task calls for them.",
+    },
+    {
+      kind: "commands",
+      title: "Commands",
+      purpose: "Work I repeat, in a fixed order.",
+      use: "They take a feature from requirements to technical design to issues. If the step before is missing, the command stops and asks.",
+    },
+    {
+      kind: "agents",
+      title: "Sub-agents",
+      purpose: "Narrow jobs with narrow permissions.",
+      use: "One builds features, one writes migrations, one writes tests. Reviewers can read the code but not edit it, so no agent signs off its own work.",
+    },
+    {
+      kind: "hooks",
+      title: "Hooks",
+      purpose: "Rules that can't rely on memory.",
+      use: "Before an agent searches the code, a hook points it to a knowledge graph of the codebase. Another warns when that graph is out of date.",
+    },
+    {
+      kind: "checks",
+      title: "CI checks",
+      purpose: "The final say.",
+      use: "Scripts check code structure, package boundaries, and that acceptance criteria have tests. People and agents face the same ones.",
+    },
   ],
 } as const;
 
@@ -163,7 +195,7 @@ export const projects: Project[] = [
     body: "A curated directory of 18,000+ AI tools for 3,600+ tasks. Browse by category, task or tool type, then narrow by what's trending and what it costs.",
     role: "Led the whole frontend architecture, integrated the APIs and contributed to the backend.",
     tech: "Next.js, REST APIs",
-    images: [{ src: "/work/aiaxio.webp", alt: "Aiaxio home page with search and a grid of AI tools" }],
+    images: [{ src: "/work/aiaxio.webp", alt: "Aiaxio tools page with search, filters and a grid of free AI tools" }],
     links: [
       { label: "Visit aiaxio.com", href: "https://aiaxio.com/" },
       { label: "GitHub", href: "https://github.com/aiaxio-com" },

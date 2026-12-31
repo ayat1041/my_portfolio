@@ -26,7 +26,7 @@ export function Process() {
     <section className="process band" id="process">
       <Heading>One requirement, start to finish</Heading>
       <p className="intro">
-        This is how I work: spec first, and nothing gets lost on the way. The feature here is made up, the steps are not.
+        This is how I work: spec first, and nothing gets lost on the way. The feature and files here are made up, the steps are not.
       </p>
       <div className="process-grid">
         <ol ref={list}>

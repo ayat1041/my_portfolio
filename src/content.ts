@@ -16,11 +16,11 @@ export const nav = [
 ];
 
 export const about =
-  "I started out turning Figma files into web pages. Now I work across the whole stack at SOFTEKO: the database, the API, the screens and the tests. I write the spec before the code, I lead large refactors, and I use AI coding agents inside strict rules, so moving faster never means lowering the bar.";
+  "I started out building Excel web add-ins, moved into frontend engineering and complex interface design, then took on the backend. Today I work across the full stack at SOFTEKO, from system design to the last test. I write the spec before the code, and I engineer the harness my AI agents work in: the commands, skills, hooks and checks that let them move fast without lowering the bar.";
 
 export const figures = [
   { value: "3+", label: "years building production TypeScript systems" },
-  { value: "40+", label: "API features moved onto one shared set of types" },
+  { value: "35+", label: "commands and skills in the Claude Code harness I work through" },
   { value: "18,000+", label: "AI tools you can browse on Aiaxio, whose frontend I led" },
 ];
 
@@ -52,30 +52,30 @@ The database enforces it, so two
 fast clicks can't slip through.`,
   },
   {
-    title: "Agree on one contract",
-    body: "A shared Zod schema describes the endpoint once. The API and both frontends import the same types.",
-    file: "packages/shared/saved-search.ts",
-    code: `export const saveSearchBody = z.object({
-  query: z.string().trim().min(1).max(200),
-});
+    title: "Hand it to the harness",
+    body: "A command gives Claude Code the approved design. Sub-agents each take the part they specialise in, working from the spec, not from guesses.",
+    file: ".claude/commands/implement.md",
+    code: `Implement the approved design for AC-2.
 
-export type SaveSearchBody =
-  z.infer<typeof saveSearchBody>;`,
+1. Read the requirement and the design.
+2. Find related code in the knowledge graph.
+3. Give each part to the right sub-agent.
+4. Run the checkers and fix what they flag.
+5. If the design and the code disagree,
+   stop and ask.`,
   },
   {
-    title: "Build it, with checkers watching",
-    body: "Repository, service, docs, screen. CI checkers I wrote hold people and AI agents to the same standards.",
-    file: "apps/api/saved-search.service.ts",
-    code: `const [saved] = await db
-  .insert(savedSearches)
-  .values({ userId, query })
-  .onConflictDoNothing()
-  .returning();
+    title: "Let the checkers say no",
+    body: "I wrote CI scripts that check structure, not just syntax. People and AI agents are held to the same standards.",
+    file: "CI code checkers",
+    code: `controller input      ok
+service shape         ok
+duplicate functions   ok
+error messages        1 problem
 
-// AC-2
-if (!saved) {
-  throw new ConflictError("SEARCH_ALREADY_SAVED");
-}`,
+saved-search.service.ts
+  AC-2 must return SEARCH_ALREADY_SAVED,
+  found a hand-written message`,
   },
   {
     title: "Prove it",
@@ -93,30 +93,41 @@ if (!saved) {
   },
 ];
 
+export const harness = {
+  title: "The harness",
+  body: "I work through Claude Code, and I treat the agents' environment as a system to engineer, with rules and instructions kept in step with the code.",
+  parts: [
+    { kind: "agents", count: 7, title: "7 specialist sub-agents", body: "Each one has a narrow job." },
+    { kind: "commands", count: 35, title: "35+ commands and skills", body: "Repeatable work, written down once." },
+    { kind: "hooks", count: 5, title: "Hooks", body: "Rules that run on their own." },
+    { kind: "graph", count: 0, title: "Code knowledge graph", body: "Agents look things up before they write." },
+  ],
+} as const;
+
 export const algonyx = [
   {
-    title: "Type centralization",
-    body: "Led the refactor that moved 40+ API features onto one shared Zod package, giving the backend and both frontends a single contract per endpoint.",
+    title: "Spec-driven development",
+    body: "Features move from numbered acceptance criteria to technical design, Jira issues and implementation guides. Every test names the criterion it proves.",
   },
   {
-    title: "AI harness engineering",
-    body: "I work through a Claude Code setup of 7 specialist sub-agents, 35+ commands and skills, hooks and a code knowledge graph, and keep its rules in step with the code.",
+    title: "Monorepo architecture",
+    body: "An Express 5 API, two Next.js 15 apps and shared packages in one pnpm monorepo. I led a refactor across 40+ of its API features.",
   },
   {
-    title: "CI code checkers",
-    body: "Wrote checks for controller input, service shape, error messages and duplicate functions. People and agents pass the same ones.",
+    title: "Project structure",
+    body: "Clear layers for controllers, services and repositories, enforced by CI scripts I wrote, so the codebase stays predictable for people and agents.",
   },
   {
-    title: "Features, end to end",
-    body: "Drizzle and PostgreSQL repositories, services, Swagger docs, integration and Playwright tests, and Next.js screens that meet WCAG 2.2 AA.",
+    title: "Queues and scheduling",
+    body: "Redis and BullMQ queues for background jobs, cron schedules, and retry policies for when things fail.",
   },
   {
-    title: "Platform work",
-    body: "Cron schedules, rate limits, retry policies, Redis and BullMQ queues, Resend email webhooks and Cloudflare R2 storage.",
+    title: "Integrations",
+    body: "Resend email webhooks, Cloudflare R2 storage, a Google Drive connector, and Q&A over documents. Rate limits where they're needed.",
   },
   {
-    title: "Documents",
-    body: "A Google Drive connector, and Q&A over the documents people bring in.",
+    title: "Shipping it properly",
+    body: "PostgreSQL with Drizzle, Swagger docs, integration and Playwright tests, and Next.js screens that meet WCAG 2.2 AA.",
   },
 ];
 
@@ -210,13 +221,14 @@ export const earlier = [
 ];
 
 export const skills = [
-  { name: "Languages", items: "TypeScript, JavaScript, SQL, Dart, Python" },
-  { name: "Backend", items: "Node.js, Express, REST API design, Zod, Swagger/OpenAPI, Redis, BullMQ, JWT" },
+  { name: "AI engineering", items: "Claude Code, sub-agents, commands, skills, hooks, harness engineering, prompt and context design" },
+  { name: "Architecture", items: "System design, spec-driven development, monorepo architecture, project structure, REST API design" },
+  { name: "Backend", items: "Node.js, Express, Redis, BullMQ, cron jobs, rate limiting, webhooks, JWT, Zod, Swagger/OpenAPI" },
   { name: "Frontend", items: "React, Next.js App Router, TanStack Query, React Hook Form, Tailwind CSS, shadcn/ui, Flutter" },
   { name: "Data", items: "PostgreSQL, Drizzle ORM, MongoDB" },
   { name: "Quality", items: "Playwright for API and UI, integration testing, CI code checkers, WCAG 2.2" },
-  { name: "AI workflow", items: "Spec-driven development, Claude Code, harness engineering, prompt and context design" },
-  { name: "Tools", items: "Git, pnpm monorepos, Jira, Vercel, Cloudflare R2, Resend, Figma" },
+  { name: "Languages", items: "TypeScript, JavaScript, SQL, Dart, Python" },
+  { name: "Tools", items: "Git, pnpm, Jira, Vercel, Cloudflare R2, Resend, Figma" },
 ];
 
 export const background = [

@@ -108,13 +108,17 @@ h3, h4 { font-family: var(--display); font-weight: 750; font-stretch: 100%; line
 .role h3 { font-size: clamp(25px, 2.7vw, 40px); }
 .algonyx { margin-top: clamp(40px, 6vw, 80px); }
 .algonyx .big { max-width: 46ch; margin-top: 24px; }
-.diagram { display: block; width: 100%; margin: clamp(40px, 5vw, 72px) 0; overflow: visible; }
-.diagram.tall { display: none; }
-.diagram rect { fill: var(--sand); stroke: var(--ink); stroke-width: 3; }
-.diagram text { fill: var(--ink); font: 650 25px var(--body); text-anchor: middle; }
-.diagram .hub rect { fill: var(--denim); }
-.pulse { stroke-dasharray: 9 111; stroke-dashoffset: 9; animation: pulse 2.8s linear infinite; }
-@keyframes pulse { to { stroke-dashoffset: -111; } }
+.harness { margin: clamp(40px, 5vw, 72px) 0; padding: clamp(26px, 4.4vw, 64px); border-radius: 28px; background: var(--espresso); color: var(--cream); }
+.harness h4 { font-size: clamp(34px, 4.7vw, 72px); font-weight: 800; font-stretch: 88%; letter-spacing: -0.02em; }
+.harness .big { margin-top: 18px; max-width: 48ch; }
+.harness ul { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 4.4vw, 60px) clamp(28px, 6vw, 96px); margin-top: clamp(36px, 4.4vw, 60px); }
+.harness svg { display: block; width: 100%; max-width: 420px; overflow: visible; margin-bottom: 18px; }
+.harness circle, .harness rect { fill: var(--copper); transform-box: fill-box; transform-origin: center; animation: work 3.4s ease-in-out infinite; }
+.harness path { fill: none; stroke: var(--copper); stroke-width: 5; stroke-linecap: round; }
+.harness .graph path { stroke: var(--taupe); stroke-width: 2; }
+.harness .graph circle { fill: var(--denim); }
+.harness h5 { margin: 0 0 6px; font: 750 clamp(20px, 1.8vw, 26px) / 1.15 var(--display); }
+@keyframes work { 0%, 70%, 100% { opacity: 1; } 85% { opacity: 0.35; } }
 .duties { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px clamp(24px, 4vw, 64px); }
 .duties h4 { font-size: 22px; margin-bottom: 10px; }
 .role.past { margin-top: clamp(40px, 5vw, 64px); padding-top: 28px; border-top: 2px solid var(--ink); }
@@ -195,11 +199,8 @@ h3, h4 { font-family: var(--display); font-weight: 750; font-stretch: 100%; line
   .nav a { padding: 0 10px; }
   .nav-logo svg { width: 46px; }
   .name { font-size: 23vw; }
-  .figures, .duties, .earlier ul, .background, .skills dl > div { grid-template-columns: 1fr; }
+  .figures, .duties, .earlier ul, .background, .skills dl > div, .harness ul { grid-template-columns: 1fr; }
   .role { grid-template-columns: 1fr; }
-  .diagram.wide { display: none; }
-  .diagram.tall { display: block; }
-  .diagram text { font-size: 30px; }
   .artifact pre { white-space: pre-wrap; overflow-wrap: anywhere; padding-inline: 18px; }
 }
 @media (max-width: 430px) {
@@ -207,5 +208,4 @@ h3, h4 { font-family: var(--display); font-weight: 750; font-stretch: 100%; line
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .pulse { display: none; }
 }

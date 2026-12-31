@@ -7,6 +7,8 @@ const NODES = 48;
 const STEP = 1 / 720; // physics runs at a fixed rate, whatever the display does
 const PULL = 38; // how far a string follows the pointer before it slips off
 
+const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+
 type Str = { u: Float32Array; v: Float32Array; left: number; right: number; held: { x: number; dy: number } | null };
 
 /** Six strings simulated with the wave equation. Drag the pointer across them to pluck. */
@@ -27,6 +29,7 @@ export function Strings() {
     }));
     let w = 0, h = 0, frame = 0, last = 0, debt = 0, visible = true;
     let px = 0, py = -1;
+    let calm: number[] = [], bright: number[] = [];
 
     const baseY = (s: Str, x: number) => s.left + (s.right - s.left) * (x / w);
 
@@ -53,8 +56,7 @@ export function Strings() {
           g.quadraticCurveTo(x0, y0, (x0 + x1) / 2, (y0 + y1) / 2);
         }
         g.lineTo(w, s.right);
-        const mix = (a: number, b: number) => Math.round(a + (b - a) * glow);
-        g.strokeStyle = `rgb(${mix(122, 238)} ${mix(84, 138)} ${mix(62, 78)})`;
+        g.strokeStyle = `rgb(${calm.map((c, i) => Math.round(c + (bright[i]! - c) * glow)).join(" ")})`;
         g.lineWidth = 1.2 + n * 0.55;
         g.stroke();
       });
@@ -133,6 +135,9 @@ export function Strings() {
     };
 
     const resize = () => {
+      const css = getComputedStyle(canvas);
+      calm = rgb(css.getPropertyValue("--string").trim());
+      bright = rgb(css.getPropertyValue("--accent").trim());
       const dpr = Math.min(2, devicePixelRatio);
       w = canvas.clientWidth;
       h = canvas.clientHeight;

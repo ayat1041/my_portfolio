@@ -14,7 +14,7 @@ export function Experience() {
           <p>Dec 2023 – present</p>
         </header>
         <p className="big">
-          Core engineer on Algonyx, a platform for professionals, agencies and clients. One API, two apps and their shared packages live in a single monorepo with 1,000+ commits.
+          Core engineer on Algonyx, a platform for professionals, agencies and clients. One API, two apps and their shared packages live in a single monorepo.
         </p>
         <Harness />
         <ul className="duties">

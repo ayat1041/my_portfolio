@@ -112,14 +112,14 @@ h3, h4 { font-family: var(--display); font-weight: 750; font-stretch: 100%; line
 .harness { margin: clamp(40px, 5vw, 72px) 0; padding: clamp(26px, 4.4vw, 64px); border-radius: 28px; background: var(--ground); color: var(--light); }
 .harness h4 { font-size: clamp(34px, 4.7vw, 72px); font-weight: 800; font-stretch: 88%; letter-spacing: -0.02em; }
 .harness .big { margin-top: 18px; max-width: 48ch; }
-.harness ul { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 4.4vw, 60px) clamp(28px, 6vw, 96px); margin-top: clamp(36px, 4.4vw, 60px); }
-.harness svg { display: block; width: 100%; max-width: 420px; overflow: visible; margin-bottom: 18px; }
-.harness circle, .harness rect { fill: var(--accent); transform-box: fill-box; transform-origin: center; animation: work 3.4s ease-in-out infinite; }
-.harness path { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; }
-.harness .graph path { stroke: var(--muted); stroke-width: 2; }
-.harness .graph circle { fill: var(--panel-1); }
-.harness h5 { margin: 0 0 6px; font: 750 clamp(20px, 1.8vw, 26px) / 1.15 var(--display); }
-@keyframes work { 0%, 70%, 100% { opacity: 1; } 85% { opacity: 0.35; } }
+.harness ul { margin-top: clamp(28px, 3.4vw, 48px); }
+.harness li { display: grid; grid-template-columns: 64px 5fr 7fr; gap: 8px clamp(20px, 3.4vw, 52px); align-items: center; padding: clamp(20px, 2vw, 28px) 0; border-top: 1px solid color-mix(in srgb, var(--light) 22%, transparent); }
+.harness svg { display: block; width: 56px; overflow: visible; }
+.harness path { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.harness h5 { margin: 0 0 4px; font: 750 clamp(22px, 2.1vw, 31px) / 1.1 var(--display); transition: font-stretch 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.3s; }
+.harness li:hover h5 { font-stretch: 120%; color: var(--accent); }
+.purpose { color: var(--accent); font-weight: 600; }
+.harness li:last-child { padding-bottom: 0; }
 .duties { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px clamp(24px, 4vw, 64px); }
 .duties h4 { font-size: 22px; margin-bottom: 10px; }
 .role.past { margin-top: clamp(40px, 5vw, 64px); padding-top: 28px; border-top: 2px solid var(--ink); }
@@ -200,7 +200,10 @@ h3, h4 { font-family: var(--display); font-weight: 750; font-stretch: 100%; line
   .nav a { padding: 0 10px; }
   .nav-logo svg { width: 46px; }
   .name { font-size: 23vw; }
-  .figures, .duties, .earlier ul, .background, .skills dl > div, .harness ul { grid-template-columns: 1fr; }
+  .figures, .duties, .earlier ul, .background, .skills dl > div { grid-template-columns: 1fr; }
+  .harness li { grid-template-columns: 48px 1fr; }
+  .harness svg { width: 44px; }
+  .harness li > p { grid-column: 1 / -1; }
   .role { grid-template-columns: 1fr; }
   .artifact pre { white-space: pre-wrap; overflow-wrap: anywhere; padding-inline: 18px; }
 }
